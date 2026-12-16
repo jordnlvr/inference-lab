@@ -17,7 +17,7 @@ Use `node dist/server/cli.js --demo --no-open` to start without opening a browse
 From any machine with Node.js 22 or newer:
 
 ```sh
-npx --yes @jordnlvr/inference-lab@0.1.0 --demo
+npx --yes @jordnlvr/inference-lab@0.1.1 --demo
 ```
 
 ## Recorded results

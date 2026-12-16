@@ -1,6 +1,6 @@
 {
   "name": "@jordnlvr/inference-lab",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Local model memory estimates and recorded inference races",
   "type": "module",
   "license": "MIT",
