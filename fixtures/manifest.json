@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "stampedAt": "2026-12-09T16:09:11.911Z",
+  "files": {
+    "models.json": {
+      "sha256": "f50471db84866082de67ea0cdb93c23c4e05e073ebc3f6ab68e72ed01af2d3e5",
+      "stampedAt": "2026-12-12T16:14:10.065Z"
+    },
+    "presets.json": {
+      "sha256": "988363184e4d6a00b4bea80ac9aa5212bf795bea2ef7011c309ac242518c0d3e",
+      "stampedAt": "2026-12-09T16:08:09.377Z"
+    },
+    "tasks.json": {
+      "sha256": "47baabdc68ad67d22a507080a5ac8b1a407b754d386dc814a3f0c5eba836cfa3",
+      "stampedAt": "2026-12-09T16:08:09.377Z"
+    },
+    "prices.json": {
+      "sha256": "7a3a9691121ecf022f7379dd8e101b2cfd8fbea6e293dabec4d8c770ddee046c",
+      "stampedAt": "2026-12-09T16:08:09.377Z"
+    },
+    "boundary/hardware.json": {
+      "sha256": "d48780ac0b74ea5fde56fb2c611175d71ac3ba55acada6c62174715e9bea8d1a",
+      "stampedAt": "2026-12-12T16:14:10.065Z"
+    },
+    "boundary/events.jsonl": {
+      "sha256": "6714cc5387bbfd153d78b66925a1f930185edcbd564484340c7f0b901f55c198",
+      "stampedAt": "2026-12-09T16:07:03.060Z"
+    },
+    "ordering/hardware.json": {
+      "sha256": "29a2e08ff701367be46cf3794be0b6316c5424a2ec14c51066588b4e742a9e96",
+      "stampedAt": "2026-12-12T16:14:10.065Z"
+    },
+    "ordering/events.jsonl": {
+      "sha256": "f68d1c11bc42065bf16bed845ccb5ec98f9f5989ebcdd8ef386868fb0869f2ed",
+      "stampedAt": "2026-12-09T16:08:09.377Z"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+[
+  { "id": "claude", "name": "Claude", "asOf": null, "inputUsdPerMillion": null, "outputUsdPerMillion": null },
+  { "id": "gpt", "name": "GPT", "asOf": null, "inputUsdPerMillion": null, "outputUsdPerMillion": null },
+  { "id": "gemini", "name": "Gemini", "asOf": null, "inputUsdPerMillion": null, "outputUsdPerMillion": null }
+]

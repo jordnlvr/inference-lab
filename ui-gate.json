@@ -1,0 +1,24 @@
+{
+  "routes": [
+    { "name": "first-paint", "path": "/", "steps": [
+      { "action": "waitFor", "selector": "#cockpit-heading", "timeoutMs": 10000 }
+    ]},
+    { "name": "context-128k", "path": "/", "steps": [
+      { "action": "waitFor", "selector": "#jump-128", "timeoutMs": 10000 },
+      { "action": "click", "selector": "#jump-128" },
+      { "action": "waitFor", "selector": "#context-readout[data-k=\"128\"]", "timeoutMs": 3000 }
+    ]},
+    { "name": "hardware-select", "path": "/", "steps": [
+      { "action": "waitFor", "selector": "#hardware", "timeoutMs": 10000 },
+      { "action": "focus", "selector": "#hardware" },
+      { "action": "click", "selector": "#hardware" },
+      { "action": "waitFor", "selector": "#hardware", "timeoutMs": 3000 }
+    ]},
+    { "name": "race-fast", "path": "/?speed=fast", "steps": [
+      { "action": "waitFor", "selector": "#run-race", "timeoutMs": 10000 },
+      { "action": "click", "selector": "#run-race" },
+      { "action": "waitFor", "selector": "#race-status[data-state=\"running\"]", "timeoutMs": 3000 },
+      { "action": "waitFor", "selector": "#race-status[data-state=\"complete\"]", "timeoutMs": 20000 }
+    ]}
+  ]
+}

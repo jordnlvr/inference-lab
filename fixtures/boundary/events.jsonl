@@ -1,0 +1,31 @@
+{"laneId":"moe","seq":0,"atMs":1,"kind":"start","data":{"model":"qwen3:30b-a3b-instruct-2507-q4_K_M"}}
+{"laneId":"dense","seq":0,"atMs":2,"kind":"start","data":{"model":"gemma3:27b"}}
+{"laneId":"dense","seq":1,"atMs":23835,"kind":"text","data":{"text":"{\""}}
+{"laneId":"dense","seq":2,"atMs":23924,"kind":"text","data":{"text":"op"}}
+{"laneId":"dense","seq":3,"atMs":24016,"kind":"text","data":{"text":"\":"}}
+{"laneId":"dense","seq":4,"atMs":24108,"kind":"text","data":{"text":" \""}}
+{"laneId":"dense","seq":5,"atMs":24200,"kind":"text","data":{"text":"gte"}}
+{"laneId":"dense","seq":6,"atMs":24290,"kind":"text","data":{"text":"\","}}
+{"laneId":"dense","seq":7,"atMs":24381,"kind":"text","data":{"text":" \""}}
+{"laneId":"dense","seq":8,"atMs":24470,"kind":"text","data":{"text":"threshold"}}
+{"laneId":"dense","seq":9,"atMs":24563,"kind":"text","data":{"text":"\":"}}
+{"laneId":"dense","seq":10,"atMs":24653,"kind":"text","data":{"text":" "}}
+{"laneId":"dense","seq":11,"atMs":24746,"kind":"text","data":{"text":"1"}}
+{"laneId":"dense","seq":12,"atMs":24848,"kind":"text","data":{"text":"8"}}
+{"laneId":"dense","seq":13,"atMs":24940,"kind":"text","data":{"text":"}"}}
+{"laneId":"dense","seq":14,"atMs":25044,"kind":"metrics","data":{"ttftMs":23833,"tokensPerSecond":11.633926857501848,"evalCount":14,"residency":"held"}}
+{"laneId":"dense","seq":15,"atMs":25044,"kind":"grade","data":{"passed":true,"message":"Boundary checks at 17, 18, and 19 passed."}}
+{"laneId":"dense","seq":16,"atMs":25044,"kind":"end","data":{}}
+{"laneId":"moe","seq":1,"atMs":63708,"kind":"text","data":{"text":"{\""}}
+{"laneId":"moe","seq":2,"atMs":63742,"kind":"text","data":{"text":"op"}}
+{"laneId":"moe","seq":3,"atMs":63759,"kind":"text","data":{"text":"\":\""}}
+{"laneId":"moe","seq":4,"atMs":63774,"kind":"text","data":{"text":"gte"}}
+{"laneId":"moe","seq":5,"atMs":63791,"kind":"text","data":{"text":"\",\""}}
+{"laneId":"moe","seq":6,"atMs":63807,"kind":"text","data":{"text":"threshold"}}
+{"laneId":"moe","seq":7,"atMs":63823,"kind":"text","data":{"text":"\":"}}
+{"laneId":"moe","seq":8,"atMs":63839,"kind":"text","data":{"text":"1"}}
+{"laneId":"moe","seq":9,"atMs":63855,"kind":"text","data":{"text":"8"}}
+{"laneId":"moe","seq":10,"atMs":63871,"kind":"text","data":{"text":"}"}}
+{"laneId":"moe","seq":11,"atMs":65640,"kind":"metrics","data":{"ttftMs":63708,"tokensPerSecond":61.32199062331016,"evalCount":11,"residency":"none"}}
+{"laneId":"moe","seq":12,"atMs":65640,"kind":"grade","data":{"passed":true,"message":"Boundary checks at 17, 18, and 19 passed."}}
+{"laneId":"moe","seq":13,"atMs":65640,"kind":"end","data":{}}

@@ -1,0 +1,212 @@
+/* Inference Lab layout on EVO OS. Colour comes from the active World. */
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: 0;
+  z-index: 40;
+  transform: translateY(-120%);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 8px 16px;
+  border-radius: var(--radius-sm, 8px);
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip:focus-visible { transform: translateY(8px); }
+
+.lab-topbar-mid { display: flex; justify-content: center; min-width: 0; }
+.lab-intro { display: grid; gap: 8px; margin-bottom: 20px; max-width: 68ch; }
+.lab-intro h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 2.2vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+.evo-card .lab-head :is(h2, h3, h4),
+.evo-card .lab-card-head :is(h2, h3, h4) { margin: 0; }
+.lab-head { display: grid; gap: 8px; margin-bottom: 20px; max-width: 68ch; }
+.lab-head h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; }
+.lab-panel { display: grid; gap: 16px; margin-bottom: 20px; }
+.lab-panel + .lab-panel { margin-top: 8px; }
+
+.control-grid {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 20px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr) minmax(0, 1.5fr);
+}
+.lab-field-wide { grid-column: 1 / -1; }
+.field-row, .field-label-row, .race-bar, .provenance, .lab-card-head, .grade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.field-row .evo-select { flex: 1 1 auto; min-width: 0; }
+.field-label-row { justify-content: space-between; align-items: baseline; }
+.readout { font-weight: 600; font-variant-numeric: tabular-nums; }
+.evo-presets { margin-top: 8px; }
+a.evo-stepper__label { color: inherit; text-decoration: none; min-height: 24px; padding-block: 4px; }
+.race-bar { align-items: end; margin-bottom: 16px; }
+.race-bar .evo-field { flex: 0 1 16rem; }
+.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; } /* taste-skill-ignore: monospace is only the measured numbers */
+.lab-live { color: var(--accent-ink); }
+
+/* Signature: one scale for weights, KV cache, reserve, and the capacity tick. */
+.headroom { display: grid; gap: 16px; }
+.headroom-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.headline { margin: 0; font-size: 1.125rem; font-weight: 600; line-height: 1.35; max-width: 62ch; }
+.legend { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--ink-muted); font-size: 0.875rem; }
+.legend li { display: inline-flex; align-items: center; gap: 8px; }
+.swatch { width: 0.875rem; height: 0.875rem; border-radius: 3px; }
+.swatch.weights, .seg.weights { background: var(--accent); }
+.swatch.kv, .seg.kv { background: var(--positive); }
+.swatch.reserve, .seg.reserve { background: var(--line-strong); }
+.swatch.tick { width: 2px; height: 1rem; border-radius: 0; background: var(--ink); }
+.bars { display: grid; gap: 8px; }
+.bar-row {
+  display: grid;
+  align-items: center;
+  gap: 8px 16px;
+  grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr) 10.5rem;
+  grid-template-areas: "label track value";
+  padding-block: 8px;
+}
+.bar-label { grid-area: label; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+.device-name { flex-basis: 100%; color: var(--ink-muted); font-size: 0.875rem; }
+.track {
+  grid-area: track;
+  position: relative;
+  height: 1.75rem;
+  background: var(--well);
+  border-radius: var(--radius-sm, 8px);
+  box-shadow: var(--press); /* taste-skill-ignore: EVO OS pressed well, not a floating shadow */
+}
+.fill { display: flex; height: 100%; overflow: hidden; border-radius: inherit; }
+.seg { height: 100%; flex: none; }
+.cap {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 2px;
+  transform: translateX(-1px);
+  background: var(--ink);
+}
+.bar-value { grid-area: value; display: grid; justify-items: end; text-align: right; line-height: 1.25; margin: 0; }
+.bar-value .num { font-size: 1.125rem; font-weight: 600; }
+.bar-value .unit { color: var(--ink-muted); font-size: 0.875rem; }
+.bar-value.unknown { color: var(--ink-muted); font-weight: 600; }
+.bar-value.positive .num { color: var(--positive); }
+.bar-value.negative .num { color: var(--negative); }
+.bar-missing { grid-area: track; margin: 0; color: var(--ink-muted); font-size: 0.875rem; }
+.scale-row { padding-block: 0; }
+.scale { grid-area: track; position: relative; height: 1.25rem; }
+.cap-label {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.cap-label[data-edge="end"] { transform: translateX(calc(-100% + 1px)); }
+.cap-label[data-edge="start"] { transform: translateX(-1px); }
+
+.pair, .cloud { display: grid; gap: 16px; margin-top: 8px; }
+.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cloud { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lab-card-head { justify-content: flex-start; }
+.lab-card-head .evo-status { margin-inline-start: auto; }
+.arch { color: var(--ink-muted); font-size: 0.875rem; }
+.lab-table tbody tr { cursor: default; }
+.lab-table tbody tr:hover :is(th, td) { background: transparent; }
+.prompt, .lab-output {
+  min-width: 0;
+  background: var(--well);
+  border-radius: var(--radius-md, 11px);
+  box-shadow: var(--press); /* taste-skill-ignore: EVO OS pressed well, not a floating shadow */
+}
+.prompt { margin: 0; padding: 14px 16px; display: grid; gap: 6px; max-width: 68ch; }
+.prompt figcaption { color: var(--ink-muted); font-size: 0.875rem; font-weight: 600; }
+.prompt p, .provenance p, .lane-meta, .footnote { margin: 0; color: var(--ink-muted); }
+.provenance { margin-block: 12px 16px; }
+.provenance p { min-width: 0; max-width: 75ch; }
+.race-status { margin: 0 0 8px; font-weight: 600; min-height: 1.5rem; }
+.race-status[data-state="complete"] { color: var(--positive); }
+.race-status[data-state="error"] { color: var(--negative); }
+.group-title { margin: 20px 0 0; font-size: 0.875rem; font-weight: 600; color: var(--ink-muted); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 12px; margin: 0; }
+.stats dt { color: var(--ink-muted); font-size: 0.875rem; }
+.stats dd { margin: 0; font-weight: 600; font-size: 1.125rem; display: grid; }
+.stats .note { font-size: 0.875rem; font-weight: 400; color: var(--ink-muted); }
+.lab-output { min-height: 6.5rem; padding: 12px 14px; }
+.lab-output pre { margin: 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.grade { margin: 0; }
+.footnote { margin-top: 12px; max-width: 75ch; font-size: 0.875rem; }
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skeleton { display: grid; gap: 8px; }
+.skeleton span { display: block; height: 0.625rem; border-radius: 5px; background: var(--line); }
+.skeleton span:nth-child(1) { width: 78%; }
+.skeleton span:nth-child(2) { width: 56%; }
+.skeleton span:nth-child(3) { width: 68%; }
+/* The keycap fill is a gradient, so background-color stays transparent and contrast
+   probes score the page. A solid accent holds --on-accent at 4.5:1. A disabled key
+   keeps full ink on raised: the disabled state is the attribute, not a faded label. */
+.evo-key { background-color: var(--cap); }
+.evo-key--primary { background-color: var(--accent); background-image: none; }
+.evo-key[disabled] {
+  opacity: 1;
+  background-color: var(--raised);
+  background-image: none;
+  color: var(--ink);
+  cursor: not-allowed;
+}
+.notice { justify-items: start; }
+
+@media (max-width: 1080px) {
+  .control-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .control-grid, .pair, .cloud { grid-template-columns: minmax(0, 1fr); }
+  .bar-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label value" "track track"; }
+  .race-bar .evo-field, .evo-actions { flex: 1 1 100%; }
+  .provenance { align-items: flex-start; }
+}
+@media (max-width: 640px) {
+  /* One row: title can shrink, Recorded stays readable, Cog sits on the right edge. */
+  .evo-topbar { display: flex; flex-wrap: nowrap; align-items: center; height: auto; gap: 8px; }
+  .evo-topbar__start { flex: 1 1 auto; min-width: 0; grid-column: auto; }
+  .evo-topbar__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lab-topbar-mid { display: flex; flex: 0 0 auto; }
+  .evo-topbar__status { width: auto; padding: 0 8px; }
+  .evo-topbar__actions { display: flex; flex: 0 0 auto; grid-column: auto; width: auto; justify-content: flex-end; }
+  .evo-topbar__actions > :is(.evo-key, [data-evo-switcher], .evo-switcher) { width: auto; min-width: 44px; justify-self: end; }
+  a.evo-stepper__label { min-height: 44px; align-items: center; }
+  .evo-app .evo-preset { min-width: 44px; justify-content: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton span { animation: lab-pulse 1.4s ease-in-out infinite; }
+}
+@keyframes lab-pulse { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) {
+  .skeleton span { animation: none; }
+}

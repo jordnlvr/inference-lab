@@ -1,0 +1,20 @@
+Inference Lab vendors the EVO OS Design System v1.19.1 compiled stylesheet and script
+(vendor/evo-os/) so the offline demo renders without a network. Those files stay
+the design-system author's work. The MIT license on this package covers the
+Inference Lab application source. It does not relicense the design system.
+You may use and redistribute the unmodified files in vendor/evo-os/ as part of
+Inference Lab. That permission does not make the design system MIT, and it does
+not cover republishing those files as a separate design system.
+
+The vendored script in this package keeps the design-system shell (theme, top bar,
+switcher, launcher). Its built-in app directory is only Inference Lab. The private
+Evo app directory is not part of this package.
+
+The bundled fonts are under the SIL Open Font License 1.1 and are not covered
+by the MIT license. Copies travel with this package:
+
+- vendor/fonts/OFL-LICENSE.txt
+  Geist and Geist Mono. Copyright (c) 2023 Vercel, in collaboration with basement.studio
+- vendor/fonts/InstrumentSerif-OFL.txt
+  Instrument Serif. Copyright 2022 The Instrument Serif Project Authors
+  (https://github.com/Instrument/instrument-serif)

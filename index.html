@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-evo-app="inference-lab" data-surface="app" data-world="graphite" data-accent="electric" data-theme="dark" data-atmosphere="horizon" data-material="smoked" data-edge="soft">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#0E0F11">
+    <meta name="description" content="Check whether a Dense or MoE model fits your hardware and replay a recorded local inference race.">
+    <title>Inference Lab</title>
+    <link rel="stylesheet" href="vendor/evo-os/evo-os.css">
+  </head>
+  <body class="evo evo-ground evo-grain">
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="evo-topbar" data-evo-topbar-host>
+      <div class="evo-topbar__start">
+        <div data-evo-launcher data-current="inference-lab" data-src="builtin"></div>
+        <a class="evo-topbar__home" href="#content">
+          <span data-evo-mark></span>
+          <span class="evo-topbar__sep" aria-hidden="true">/</span>
+          <span class="evo-topbar__title">Inference Lab</span>
+        </a>
+      </div>
+      <div class="lab-topbar-mid">
+        <p class="evo-topbar__status" role="status"><span class="evo-led evo-led--positive" aria-hidden="true"></span>Recorded</p>
+      </div>
+      <div class="evo-topbar__actions">
+        <div data-evo-switcher data-app="inference-lab"></div>
+      </div>
+    </header>
+    <main id="content" class="evo-app" tabindex="-1">
+      <div id="root"></div>
+    </main>
+    <script type="module" src="vendor/evo-os/evo-os.js"></script>
+    <script type="module" src="/web/main.tsx"></script>
+    <script>
+      const syncThemeColor = () => {
+        const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+        if (bg) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);
+      };
+      new MutationObserver(syncThemeColor).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme', 'data-world', 'data-accent'],
+      });
+    </script>
+  </body>
+</html>

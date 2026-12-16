@@ -1,0 +1,33 @@
+{"laneId":"moe","seq":0,"atMs":1,"kind":"start","data":{"model":"qwen3:30b-a3b-instruct-2507-q4_K_M"}}
+{"laneId":"dense","seq":0,"atMs":2,"kind":"start","data":{"model":"gemma3:27b"}}
+{"laneId":"dense","seq":1,"atMs":454,"kind":"text","data":{"text":"```"}}
+{"laneId":"dense","seq":2,"atMs":539,"kind":"text","data":{"text":"json"}}
+{"laneId":"dense","seq":3,"atMs":630,"kind":"text","data":{"text":"\n"}}
+{"laneId":"dense","seq":4,"atMs":720,"kind":"text","data":{"text":"[\""}}
+{"laneId":"dense","seq":5,"atMs":808,"kind":"text","data":{"text":"A"}}
+{"laneId":"dense","seq":6,"atMs":895,"kind":"text","data":{"text":"\","}}
+{"laneId":"dense","seq":7,"atMs":982,"kind":"text","data":{"text":" \""}}
+{"laneId":"dense","seq":8,"atMs":1071,"kind":"text","data":{"text":"C"}}
+{"laneId":"dense","seq":9,"atMs":1160,"kind":"text","data":{"text":"\","}}
+{"laneId":"dense","seq":10,"atMs":1248,"kind":"text","data":{"text":" \""}}
+{"laneId":"dense","seq":11,"atMs":1334,"kind":"text","data":{"text":"B"}}
+{"laneId":"dense","seq":12,"atMs":1424,"kind":"text","data":{"text":"\"]"}}
+{"laneId":"dense","seq":13,"atMs":1512,"kind":"text","data":{"text":"\n"}}
+{"laneId":"dense","seq":14,"atMs":1599,"kind":"text","data":{"text":"```"}}
+{"laneId":"dense","seq":15,"atMs":1696,"kind":"metrics","data":{"ttftMs":452,"tokensPerSecond":12.164295845406397,"evalCount":15,"residency":"held"}}
+{"laneId":"dense","seq":16,"atMs":1696,"kind":"grade","data":{"passed":false,"message":"Output is not valid JSON."}}
+{"laneId":"dense","seq":17,"atMs":1696,"kind":"end","data":{}}
+{"laneId":"moe","seq":1,"atMs":60694,"kind":"text","data":{"text":"["}}
+{"laneId":"moe","seq":2,"atMs":60730,"kind":"text","data":{"text":" \""}}
+{"laneId":"moe","seq":3,"atMs":60747,"kind":"text","data":{"text":"A"}}
+{"laneId":"moe","seq":4,"atMs":60762,"kind":"text","data":{"text":"\","}}
+{"laneId":"moe","seq":5,"atMs":60779,"kind":"text","data":{"text":" \""}}
+{"laneId":"moe","seq":6,"atMs":60795,"kind":"text","data":{"text":"C"}}
+{"laneId":"moe","seq":7,"atMs":60811,"kind":"text","data":{"text":"\","}}
+{"laneId":"moe","seq":8,"atMs":60827,"kind":"text","data":{"text":" \""}}
+{"laneId":"moe","seq":9,"atMs":60843,"kind":"text","data":{"text":"B"}}
+{"laneId":"moe","seq":10,"atMs":60859,"kind":"text","data":{"text":"\""}}
+{"laneId":"moe","seq":11,"atMs":60874,"kind":"text","data":{"text":" ]"}}
+{"laneId":"moe","seq":12,"atMs":62524,"kind":"metrics","data":{"ttftMs":60694,"tokensPerSecond":61.07118864890174,"evalCount":12,"residency":"none"}}
+{"laneId":"moe","seq":13,"atMs":62524,"kind":"grade","data":{"passed":true,"message":"Stable descending order passed."}}
+{"laneId":"moe","seq":14,"atMs":62524,"kind":"end","data":{}}

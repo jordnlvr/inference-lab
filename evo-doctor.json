@@ -1,0 +1,12 @@
+{
+  "launcher": { "required": false },
+  "chat": { "required": false },
+  "zones": [
+    {
+      "id": "headroom",
+      "selectors": [".headroom"],
+      "files": ["web/theme.css"],
+      "why": "The stacked memory bar is the product signature: weights, KV cache, reserve, and a capacity tick. Those segments use the active World's accent, positive, line-strong, and ink. The bar frame itself does not paint a fill."
+    }
+  ]
+}

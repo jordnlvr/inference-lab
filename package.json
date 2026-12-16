@@ -1,0 +1,25 @@
+{
+  "name": "@jordnlvr/inference-lab",
+  "version": "0.1.0",
+  "description": "Local model memory estimates and recorded inference races",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.0.0" },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.9.0",
+    "vite": "^6.0.0"
+  },
+  "bin": { "inference-lab": "dist/server/cli.js" },
+  "files": ["dist/", "fixtures/", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.txt", "vendor/fonts/OFL-LICENSE.txt", "vendor/fonts/InstrumentSerif-OFL.txt"],
+  "scripts": {
+    "build": "tsc -p tsconfig.server.json && vite build",
+    "test": "node --test test/*.test.mjs",
+    "smoke:pack": "node scripts/smoke-pack.mjs"
+  }
+}

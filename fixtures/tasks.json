@@ -1,0 +1,12 @@
+[
+  {
+    "id": "boundary",
+    "name": "Boundary",
+    "prompt": "Write a JSON object for a rule that admits ages 18 or older. The object must have exactly two keys: op, with value one of gt, gte, lt, or lte, and threshold, a number. Return only the JSON object without markdown."
+  },
+  {
+    "id": "ordering",
+    "name": "Ordering",
+    "prompt": "Stable-sort these entries by descending priority: A has priority 2, B has priority 1, C has priority 2. On ties keep the original order. Return only a JSON array of the ordered ID strings without markdown."
+  }
+]

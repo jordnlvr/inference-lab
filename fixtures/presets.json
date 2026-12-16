@@ -1,0 +1,25 @@
+[
+  {
+    "id": "dual-4090", "name": "Dual 4090 48GB", "label": "Preset",
+    "devices": [
+      { "name": "RTX 4090 1", "capacityBytes": 25769803776 },
+      { "name": "RTX 4090 2", "capacityBytes": 25769803776 }
+    ]
+  },
+  {
+    "id": "rtx-5090", "name": "RTX 5090 32GB", "label": "Preset",
+    "devices": [{ "name": "RTX 5090", "capacityBytes": 34359738368 }]
+  },
+  {
+    "id": "single-3090", "name": "Single 3090 24GB", "label": "Preset",
+    "devices": [{ "name": "RTX 3090", "capacityBytes": 25769803776 }]
+  },
+  {
+    "id": "m4-max", "name": "M4 Max 128GB", "label": "Preset",
+    "devices": [{ "name": "M4 Max", "capacityBytes": 137438953472, "unified": true }]
+  },
+  {
+    "id": "ryzen-8060s", "name": "Ryzen AI Max 8060S 128GB Unified", "label": "Preset",
+    "devices": [{ "name": "Radeon 8060S", "capacityBytes": 137438953472, "unified": true }]
+  }
+]
