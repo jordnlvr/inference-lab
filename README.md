@@ -12,7 +12,13 @@ npm run build
 node dist/server/cli.js --demo
 ```
 
-Use `node dist/server/cli.js --demo --no-open` to start without opening a browser, then visit `http://127.0.0.1:4310`. The demo uses local fixtures, requires zero API keys, and runs offline after the build. The page is an EVO OS app surface (Graphite, Electric) with Geist and Instrument Serif vendored for that offline run. The public `npx` package is not published.
+Use `node dist/server/cli.js --demo --no-open` to start without opening a browser, then visit `http://127.0.0.1:4310`. The demo uses local fixtures, requires zero API keys, and runs offline after the build. The page is an EVO OS app surface (Graphite, Electric) with Geist and Instrument Serif vendored for that offline run.
+
+From any machine with Node.js 22 or newer:
+
+```sh
+npx --yes @jordnlvr/inference-lab@0.1.0 --demo
+```
 
 ## Recorded results
 

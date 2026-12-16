@@ -16,9 +16,16 @@
     "vite": "^6.0.0"
   },
   "bin": { "inference-lab": "dist/server/cli.js" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jordnlvr/inference-lab.git"
+  },
   "files": ["dist/", "fixtures/", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.txt", "vendor/fonts/OFL-LICENSE.txt", "vendor/fonts/InstrumentSerif-OFL.txt"],
+  "ossRelease": { "smokeArgs": ["--help"] },
   "scripts": {
     "build": "tsc -p tsconfig.server.json && vite build",
+    "typecheck": "tsc -p tsconfig.server.json --noEmit",
+    "pretest": "npm run build",
     "test": "node --test test/*.test.mjs",
     "smoke:pack": "node scripts/smoke-pack.mjs"
   }
