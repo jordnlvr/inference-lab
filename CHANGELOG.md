@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Races default to Fast playback with a Real time option. Lane timers show recorded time between events.
+- One note replaces the three inactive cloud cards.
+
 ## 0.1.1
 
 - The Appearance panel fits a 900px-tall window. Grain and Reset stay on screen.

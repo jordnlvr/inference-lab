@@ -22,6 +22,14 @@ export type Grade = { passed: boolean; message: string };
 export type Residency = 'held' | 'partial' | 'unavailable' | 'none';
 export type Metrics = { ttftMs: number; tokensPerSecond: number | null; evalCount: number; residency: Residency };
 export type Speed = 'realtime' | 'fast';
+export function initialSpeed(search: string): Speed {
+  return new URLSearchParams(search).get('speed') === 'realtime' ? 'realtime' : 'fast';
+}
+
+export function recordedElapsedMs(wallMs: number, scale: number): number {
+  return wallMs / scale;
+}
+
 export type RaceRequest = { taskId: Task['id']; laneIds: string[]; speed?: Speed };
 type Payloads = {
   start: { model: string };

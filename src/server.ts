@@ -3,7 +3,7 @@ import { once } from 'node:events';
 import { readFile } from 'node:fs/promises';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import type { Hardware, Model, Price, RaceEvent, RaceRequest, Recording, Setup, Task } from './contracts.js';
-import { replay } from './replay.js';
+import { replay, replayScale } from './replay.js';
 
 const tasks = ['boundary', 'ordering'] as const;
 const fixtureFiles = [
@@ -97,6 +97,7 @@ async function streamRace(response: ServerResponse, events: RaceEvent[], speed: 
   const onClose = () => abort.abort();
   response.once('close', onClose);
   response.writeHead(200, {
+    'X-Replay-Scale': String(replayScale(events, speed)),
     'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-cache, no-transform',
   });
   response.flushHeaders();

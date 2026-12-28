@@ -11,12 +11,16 @@ const systemClock: ReplayClock = {
   wait: (ms, signal) => delay(ms, undefined, { signal }),
 };
 
+export function replayScale(events: RaceEvent[], speed: Speed = 'realtime'): number {
+  const duration = events.at(-1)?.atMs ?? 0;
+  return speed === 'fast' ? Math.min(0.1, 5000 / Math.max(1, duration)) : 1;
+}
+
 export async function* replay(
   events: RaceEvent[], speed: Speed = 'realtime', signal?: AbortSignal, clock = systemClock,
 ): AsyncGenerator<string> {
   const start = clock.now();
-  const duration = events.at(-1)?.atMs ?? 0;
-  const scale = speed === 'fast' ? Math.min(0.1, 5000 / Math.max(1, duration)) : 1;
+  const scale = replayScale(events, speed);
   for (const event of events) {
     signal?.throwIfAborted();
     const wait = start + event.atMs * scale - clock.now();

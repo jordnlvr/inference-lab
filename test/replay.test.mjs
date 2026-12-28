@@ -3,6 +3,20 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { replay } from '../dist/server/replay.js';
 
+import { initialSpeed, recordedElapsedMs } from '../dist/server/contracts.js';
+
+test('playback defaults to fast and honors explicit URL speeds', () => {
+  assert.equal(initialSpeed(''), 'fast');
+  assert.equal(initialSpeed('?speed=realtime'), 'realtime');
+  assert.equal(initialSpeed('?speed=fast'), 'fast');
+  assert.equal(initialSpeed('?speed=unknown'), 'fast');
+});
+
+test('the chip converts wall time to recorded milliseconds', () => {
+  assert.equal(recordedElapsedMs(1250, 1), 1250);
+  assert.equal(recordedElapsedMs(1250, 0.0625), 20000);
+});
+
 const lines = (await readFile(new URL('../fixtures/boundary/events.jsonl', import.meta.url), 'utf8')).trimEnd().split('\n');
 const events = lines.map(line => JSON.parse(line));
 const expected = lines.map(line => `data: ${line}\n\n`);

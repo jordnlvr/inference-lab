@@ -53,6 +53,9 @@
 .field-label-row { justify-content: space-between; align-items: baseline; }
 .readout { font-weight: 600; font-variant-numeric: tabular-nums; }
 .evo-presets { margin-top: 8px; }
+.evo-app .evo-preset:disabled { cursor: not-allowed; }
+.evo-app .evo-preset:disabled:hover { color: var(--ink-muted); }
+.evo-app .evo-preset[aria-pressed="true"]:disabled:hover { color: var(--ink); }
 a.evo-stepper__label { color: inherit; text-decoration: none; min-height: 24px; padding-block: 4px; }
 .race-bar { align-items: end; margin-bottom: 16px; }
 .race-bar .evo-field { flex: 0 1 16rem; }
@@ -121,9 +124,9 @@ a.evo-stepper__label { color: inherit; text-decoration: none; min-height: 24px; 
 .cap-label[data-edge="end"] { transform: translateX(calc(-100% + 1px)); }
 .cap-label[data-edge="start"] { transform: translateX(-1px); }
 
-.pair, .cloud { display: grid; gap: 16px; margin-top: 8px; }
+.pair { display: grid; gap: 16px; margin-top: 8px; }
 .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.cloud { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#speed-hint { flex-basis: 100%; margin: 0; }
 .lab-card-head { justify-content: flex-start; }
 .lab-card-head .evo-status { margin-inline-start: auto; }
 .arch { color: var(--ink-muted); font-size: 0.875rem; }
@@ -186,7 +189,7 @@ a.evo-stepper__label { color: inherit; text-decoration: none; min-height: 24px; 
   .control-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 @media (max-width: 720px) {
-  .control-grid, .pair, .cloud { grid-template-columns: minmax(0, 1fr); }
+  .control-grid, .pair { grid-template-columns: minmax(0, 1fr); }
   .bar-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label value" "track track"; }
   .race-bar .evo-field, .evo-actions { flex: 1 1 100%; }
   .provenance { align-items: flex-start; }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { initialSpeed, recordedElapsedMs } from '../src/contracts';
 import type { Grade, Metrics, RaceEvent, Residency, Setup, Task } from '../src/contracts';
 
 type Lane = { text: string; state: string; started?: boolean; atMs?: number; metrics?: Metrics; grade?: Grade; error?: string };
@@ -40,7 +41,8 @@ export function Race({ setup }: { setup: Setup }) {
   const active = useRef<AbortController | null>(null);
   const task = setup.tasks.find(item => item.id === taskId)!;
   const recording = setup.recordings[taskId];
-  const fast = typeof location !== 'undefined' && new URLSearchParams(location.search).get('speed') === 'fast';
+  const [speed, setSpeed] = useState(() => initialSpeed(window.location.search));
+  const [elapsedMs, setElapsedMs] = useState(0);
   const running = runState === 'running';
   useEffect(() => () => { active.current?.abort(); active.current = null; }, []);
 
@@ -51,6 +53,8 @@ export function Race({ setup }: { setup: Setup }) {
     const laneIds = setup.models.map(model => model.id);
     const terminal = new Set<string>();
     setLanes(Object.fromEntries(laneIds.map(id => [id, { ...waiting(), state: 'Waiting' }])));
+    let timer: number | undefined;
+    setElapsedMs(0);
     setRunState('running');
     setStatus('Replaying the recorded race…');
     try {
@@ -58,7 +62,7 @@ export function Race({ setup }: { setup: Setup }) {
       try {
         response = await fetch('/api/race', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ taskId, laneIds, speed: fast ? 'fast' : 'realtime' }), signal: controller.signal,
+          body: JSON.stringify({ taskId, laneIds, speed }), signal: controller.signal,
         });
       } catch (error) {
         if (controller.signal.aborted) throw error;
@@ -67,6 +71,12 @@ export function Race({ setup }: { setup: Setup }) {
       if (!response.ok || !response.body) {
         throw new ReplayError('The server could not start this replay. Run the race again; restart Inference Lab if it keeps failing.');
       }
+      const scale = Number(response.headers.get('X-Replay-Scale'));
+      if (!Number.isFinite(scale) || scale <= 0) throw new ReplayError('Missing playback timing. Restart the demo and try again.');
+      const start = performance.now();
+      timer = window.setInterval(() => {
+        setElapsedMs(recordedElapsedMs(performance.now() - start, scale));
+      }, 100);
       const reader = response.body.getReader();
       const decoder = new TextDecoder('utf-8', { fatal: true });
       let buffer = '';
@@ -111,6 +121,7 @@ export function Race({ setup }: { setup: Setup }) {
           [id, terminal.has(id) ? lane : { ...lane, state: canceled ? 'Canceled' : 'Interrupted' }])));
       }
     } finally {
+      window.clearInterval(timer);
       if (active.current === controller) active.current = null;
     }
   }
@@ -133,12 +144,20 @@ export function Race({ setup }: { setup: Setup }) {
           {setup.tasks.map(item => <option value={item.id} key={item.id}>{item.name}</option>)}
         </select>
       </div>
+      <div className="evo-presets" role="group" aria-label="Playback speed" aria-describedby="speed-hint">
+        {(['fast', 'realtime'] as const).map(value =>
+          <button key={value} type="button" className="evo-preset" aria-pressed={speed === value}
+            disabled={running} onClick={() => setSpeed(value)}>{value === 'fast' ? 'Fast' : 'Real time'}</button>)}
+      </div>
       <div className="evo-actions">
         <button type="button" id="run-race" className="evo-key evo-key--primary" onClick={run} disabled={running}>
           {runState === 'idle' ? 'Run race' : 'Run again'}
         </button>
         <button type="button" id="cancel-race" className="evo-key" onClick={() => active.current?.abort()} disabled={!running}>Cancel</button>
       </div>
+      <p id="speed-hint" className="evo-field__hint">{speed === 'fast'
+        ? 'Playback compressed to about 5 s. Recorded times are unchanged.'
+        : 'Plays at the recorded speed, cold starts included.'}</p>
     </div>
 
     <figure className="prompt">
@@ -148,8 +167,7 @@ export function Race({ setup }: { setup: Setup }) {
     <div className="provenance">
       <span className="evo-tag">Replay fixture</span>
       <p>Recorded on {recording.hardware.devices.map(device => device.name).join(', ')} on{' '}
-        <time dateTime={recording.capturedAt}>{capturedDate.format(new Date(recording.capturedAt))}</time>.
-        {fast && ' Fast replay: playback is compressed; recorded numbers are unchanged.'}</p>
+        <time dateTime={recording.capturedAt}>{capturedDate.format(new Date(recording.capturedAt))}</time>.</p>
     </div>
     <p id="race-status" className="race-status" role="status" data-state={runState}>{status}</p>
 
@@ -168,7 +186,7 @@ export function Race({ setup }: { setup: Setup }) {
             <h4>{model.name}</h4>
             <span className="arch">{model.architecture}</span>
             <span className={`evo-status ${lane.state === 'Error' || lane.state === 'Interrupted' ? 'evo-status--negative' : busy ? 'lab-live' : ''}`}>
-              {phase(lane)}{busy && lane.atMs !== undefined && <span className="num"> · {seconds.format(lane.atMs / 1000)} s</span>}
+              {phase(lane)}{busy && <span className="num"> · {seconds.format(Math.max(elapsedMs, lane.atMs ?? 0) / 1000)} s</span>}
             </span>
           </header>
           <p className="lane-meta">Replay fixture · Local · $0 provider fee</p>
@@ -192,19 +210,6 @@ export function Race({ setup }: { setup: Setup }) {
       })}
     </div>
 
-    <h3 className="group-title">Cloud models</h3>
-    <div className="cloud">
-      {setup.prices.map(price => <article className="evo-card" key={price.id} data-lane={price.id}>
-        <header className="lab-card-head">
-          <h4>{price.name}</h4>
-          <span className="evo-status">Not configured</span>
-        </header>
-        <p>Not configured</p>
-        <p className="evo-field__hint">This build replays recorded local lanes only. Cloud models are not called, and no cloud output is simulated.</p>
-        <p className="evo-field__hint">{price.asOf && price.inputUsdPerMillion !== null && price.outputUsdPerMillion !== null
-          ? `Per 1M tokens: $${price.inputUsdPerMillion} in · $${price.outputUsdPerMillion} out · as of ${price.asOf}`
-          : 'Price per 1M tokens: unavailable'}</p>
-      </article>)}
-    </div>
+    <p className="evo-field__hint">Cloud lanes (Claude, GPT, Gemini) are off in this build. Nothing is called and no cloud output is simulated.</p>
   </section>;
 }

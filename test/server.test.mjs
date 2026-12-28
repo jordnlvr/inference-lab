@@ -57,6 +57,8 @@ test('demo serves fixture-backed setup, assets and both exact SSE replays with o
     const result = await call(port, '/api/race', { taskId: task.id, laneIds: localIds, speed: 'fast' });
     assert.equal(result.status, 200);
     assert.match(result.headers['content-type'], /^text\/event-stream/);
+    const duration = task.id === 'boundary' ? 65640 : 62524;
+    assert.equal(Number(result.headers['x-replay-scale']), 5000 / duration);
     const lines = (await read(`${task.id}/events.jsonl`)).trimEnd().split('\n');
     assert.equal(result.body, lines.map(line => `data: ${line}\n\n`).join(''));
     const events = lines.map(line => JSON.parse(line));
